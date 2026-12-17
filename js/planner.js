@@ -268,6 +268,13 @@ function init(root) {
     h.classList.remove('fx-blip'); void h.offsetWidth; h.classList.add('fx-blip');
     setTimeout(() => h.classList.remove('fx-blip'), 200);
   }
+  // matching green flash when GNSS comes back and the aircraft starts rejoining the route
+  let lockFx = null;
+  function relock() {
+    if (calm) return;
+    if (!lockFx) { lockFx = document.createElement('div'); lockFx.className = 'fx-lock'; lockFx.setAttribute('aria-hidden', 'true'); document.body.appendChild(lockFx); }
+    lockFx.classList.remove('on'); void lockFx.offsetWidth; lockFx.classList.add('on');
+  }
 
   // ---------- flight ----------
   const ac = makeRaider(16); ac.visible = false; scene.add(ac);
@@ -323,7 +330,7 @@ function init(root) {
         // planned line over a distance proportional to the error, like a gentle intercept turn
         const m = S.drift.length();
         S.corr = { from: S.drift.clone(), d0: flownKm, L: Math.max(1.8, m * .06) };
-        log(`GNSS reacquired · ${m.toFixed(0)} m drift found, rejoining the route`, 'fix');
+        log(`GNSS reacquired · ${m.toFixed(0)} m drift found, rejoining the route`, 'fix'); relock();
       }
       if (st === 'fix' && S.state !== 'fix' && S.state !== 'coast') log('Clear of interference · GNSS + INS fused', 'fix');
       S.state = st;
