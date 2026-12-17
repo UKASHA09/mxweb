@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems · Maxbalk Aerospace</title>
+<meta name="claude:search" content="Website for Maxbalk Aerospace, an Indian autonomous drone company. Dark engineering-instrument look with bone sections and signal-orange accents, showing in-house flight electronics, GPS-denied navigation, the MX aircraft and the lab. Visitors can flip a site-wide GNSS switch and watch a simulated mission replay.">
+<meta name="description" content="The in-house Maxbalk electronics stack: flight controller, AI guidance, mission logic, telemetry and ground control.">
+<meta property="og:title" content="Systems · Maxbalk Aerospace">
+<meta property="og:description" content="The in-house Maxbalk electronics stack: flight controller, AI guidance, mission logic, telemetry and ground control.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem('mx-gnss')==='denied')document.documentElement.dataset.gnss='denied'}catch(e){}</script>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="22" height="26"><span>Maxbalk</span></a>
+    <nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="systems.html" aria-current="page">Systems</a><a href="navigation.html">Navigation</a><a href="carriers.html">Carriers</a><a href="lab.html">Lab</a></nav>
+    <a class="btn hot cta" href="#contact">Partner with us</a>
+    <button class="btn burger" aria-expanded="false" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+<div class="noise" aria-hidden="true"></div>
+<div class="banner" role="status">GNSS DENIED · MX FUSED NAVIGATION ACTIVE</div>
+<main id="main">
+
+<section class="phero gridbg">
+  <div class="wrap grid2">
+    <div><span class="crumb"><a href="index.html">HOME</a> / SYSTEMS</span>
+      <h1 class="disp">The stack<br>is the <span class="sig">product.</span></h1>
+      <p class="lede">Five layers, designed from the silicon up in India. Our aircraft are carriers for this stack, and every layer is something we can open, change and fly the next day.</p>
+      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#l01">MX-FC</a><a class="btn" href="#l02">MX-AI</a><a class="btn" href="#l03">MX-MISSION</a><a class="btn" href="#l04">MX-LINK</a><a class="btn" href="#l05">MX-GCS</a></div></div>
+    <img class="rv" src="assets/img/fc3.webp" alt="Maxbalk MX-FC flight controller" data-hud="MX-FC" style="max-height:560px;margin-inline:auto">
+  </div>
+</section>
+<div class="layer wrap">
+  <div class="rv"><img src="assets/img/fc_detail.webp" alt="MX-FC render" loading="lazy" data-hud="MX-FC"></div>
+  <div class="rv"><div class="num" id="l01">01</div><span class="k">MX-FC</span><h2 class="disp">Flight control</h2><p class="lede">The flight controller is where everything meets: sensors, motors, radio and guidance. We design the schematic, lay out the PCB and write the firmware ourselves, so we can change any of it overnight.</p>
+    <ul class="specs"><li><span>Design</span><span>Schematic, layout, firmware</span></li><li><span>Origin</span><span>Maxbalk, India</span></li><li><span>Role</span><span>Stabilisation, control, sensor I/O</span></li></ul><span class="stamp">■ IN-HOUSE</span></div>
+</div><div class="layer wrap flip">
+  <div class="rv"><img src="assets/img/el_ai_pcb.webp" alt="MX-AI render" loading="lazy" data-hud="MX-AI"></div>
+  <div class="rv"><div class="num" id="l02">02</div><span class="k">MX-AI</span><h2 class="disp">AI guidance + navigation</h2><p class="lede">A dedicated guidance computer runs perception and navigation. It is what lets our aircraft hold a route and find a target when satellite navigation is gone.</p>
+    <ul class="specs"><li><span>Design</span><span>In-house compute module</span></li><li><span>Role</span><span>Perception, navigation, terminal guidance</span></li><li><span>Works without</span><span>GNSS</span></li></ul><span class="stamp">■ IN-HOUSE</span></div>
+</div><div class="layer wrap">
+  <div class="rv"><pre class="code" data-hud="MX-MISSION"><b>mission</b> VELARION-ISR-07
+  <b>state</b>  CRUISE → LOITER
+  <b>gnss</b>   <em>DENIED</em>          <i># jamming detected</i>
+  <b>nav</b>    ONBOARD FUSION   <i># no change to route</i>
+  <b>event</b>  link degraded → continue autonomous
+  <b>plan</b>   loiter 12 min → re-task on uplink
+  <b>fail</b>   return-to-launch armed
+<em>■</em> all logic written + flown in-house</pre></div>
+  <div class="rv"><div class="num" id="l03">03</div><span class="k">MX-MISSION</span><h2 class="disp">Autonomous mission logic</h2><p class="lede">Mission logic decides what the aircraft does next: route, loiter, re-plan, return. It is written in-house and runs on our own hardware, so behaviour is fully known and fully ours.</p>
+    <ul class="specs"><li><span>Design</span><span>In-house software</span></li><li><span>Role</span><span>Planning, re-planning, failsafes</span></li><li><span>Runs on</span><span>MX-FC + MX-AI</span></li></ul><span class="stamp">■ IN-HOUSE</span></div>
+</div><div class="layer wrap flip">
+  <div class="rv"><img src="assets/img/el_link_pcb.webp" alt="MX-LINK render" loading="lazy" data-hud="MX-LINK"></div>
+  <div class="rv"><div class="num" id="l04">04</div><span class="k">MX-LINK</span><h2 class="disp">Telemetry + long-range link</h2><p class="lede">Long-range telemetry with end-to-end encryption, built and keyed by us. Operators stay in the loop for as long as the link lives, and the aircraft keeps flying when it doesn't.</p>
+    <ul class="specs"><li><span>Design</span><span>In-house radio stack</span></li><li><span>Security</span><span>End-to-end encrypted</span></li><li><span>Role</span><span>Telemetry, command, payload data</span></li></ul><span class="stamp">■ IN-HOUSE</span></div>
+</div><div class="layer wrap">
+  <div class="rv"><img src="assets/img/el_gcs_v2.webp" alt="MX-GCS render" loading="lazy" data-hud="MX-GCS"></div>
+  <div class="rv"><div class="num" id="l05">05</div><span class="k">MX-GCS</span><h2 class="disp">Ground control</h2><p class="lede">Mission control and the operator interface, designed around one person running a mission under pressure. Same team, same codebase, same standards as the aircraft.</p>
+    <ul class="specs"><li><span>Design</span><span>In-house hardware + software</span></li><li><span>Role</span><span>Mission planning, monitoring, control</span></li><li><span>Link</span><span>MX-LINK</span></li></ul><span class="stamp">■ IN-HOUSE</span></div>
+</div></main>
+<section class="cta" id="contact">
+  <div class="cstrip"><div class="wrap"><h2 class="disp">No signal? No problem.</h2><span>CONTACT // ENGINEERING TEAM</span></div></div>
+  <div class="wrap" style="padding-top:clamp(48px,6vw,80px)">
+    <p class="lede rv" style="margin-top:0">Defence programs, integrators and investors: talk directly to the engineers who designed every board.</p>
+    <div class="cinfo rv">
+      <a href="tel:+918655587403"><small>PHONE</small>+91 86555 87403</a>
+      <a href="mailto:sales@maxbalk.com"><small>EMAIL</small>sales@maxbalk.com</a>
+      <div><small>ADDRESS</small>Unit no. 71 B wing, 5th floor, Gami Industrial Park, Pawane MIDC, Navi Mumbai 400 710.</div>
+    </div>
+    <form class="cform" novalidate>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Organisation<input name="org" autocomplete="organization"></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">What are you working on?<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Email Maxbalk →</button>
+      <output aria-live="polite"></output>
+    </form>
+    <div class="foot">
+      <span>© 2026 MAXBALK AEROSPACE · DESIGNED AND BUILT IN INDIA</span>
+      <nav><a href="index.html">HOME</a><a href="systems.html">SYSTEMS</a><a href="navigation.html">NAVIGATION</a><a href="carriers.html">CARRIERS</a><a href="lab.html">LAB</a></nav>
+      <span>ENGINEERING AUTONOMOUS AIRPOWER</span>
+    </div>
+  </div>
+</section>
+<script src="js/site.js"></script>
+<script src="js/tunnel.js"></script>
+</body>
+</html>

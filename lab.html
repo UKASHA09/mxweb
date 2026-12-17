@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Maxbalk Aerospace</title>
+<meta name="claude:search" content="Website for Maxbalk Aerospace, an Indian autonomous drone company. Dark engineering-instrument look with bone sections and signal-orange accents, showing in-house flight electronics, GPS-denied navigation, the MX aircraft and the lab. Visitors can flip a site-wide GNSS switch and watch a simulated mission replay.">
+<meta name="description" content="How Maxbalk designs, simulates, builds and flies its aircraft and electronics in-house.">
+<meta property="og:title" content="Lab · Maxbalk Aerospace">
+<meta property="og:description" content="How Maxbalk designs, simulates, builds and flies its aircraft and electronics in-house.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem('mx-gnss')==='denied')document.documentElement.dataset.gnss='denied'}catch(e){}</script>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="22" height="26"><span>Maxbalk</span></a>
+    <nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="systems.html">Systems</a><a href="navigation.html">Navigation</a><a href="carriers.html">Carriers</a><a href="lab.html" aria-current="page">Lab</a></nav>
+    <a class="btn hot cta" href="#contact">Partner with us</a>
+    <button class="btn burger" aria-expanded="false" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+<div class="noise" aria-hidden="true"></div>
+<div class="banner" role="status">GNSS DENIED · MX FUSED NAVIGATION ACTIVE</div>
+<main id="main">
+
+<section class="phero gridbg">
+  <div class="wrap"><span class="crumb"><a href="index.html">HOME</a> / LAB</span>
+    <h1 class="disp">Iterate in days,<br>not <span class="sig">quarters.</span></h1>
+    <p class="lede">Design, simulation, fabrication and flight test all happen under one roof. That loop is why we can change a board, a wing or a line of code and fly it within the week.</p>
+    <div class="steps4">
+      <div class="rv"><span class="k">DESIGN</span><p>CAD for airframes, schematics and layout for every board.</p></div>
+      <div class="rv"><span class="k">SIMULATE</span><p>CFD, digital wind tunnel and mesh analysis before anything is printed.</p></div>
+      <div class="rv"><span class="k">BUILD</span><p>In-house 3D printing and assembly of airframes and electronics.</p></div>
+      <div class="rv"><span class="k">FLY</span><p>Controls and glide validation in the field, then straight back to design.</p></div>
+    </div></div>
+</section>
+<section class="pad gridbg" id="tunnel"><div class="wrap">
+  <span class="k">DIGITAL WIND TUNNEL · LIVE</span>
+  <h2 class="disp rv" style="margin:16px 0 20px">Put it in the tunnel.</h2>
+  <p class="lede rv" style="margin-bottom:36px">A real flow solver running in your browser. This is the NACA 2412 section used on our wings. Change the angle of attack and airspeed, and watch lift, drag and the wake respond. Drag across the flow to stir the air.</p>
+  <div class="tunnel">
+  <div class="tbar">
+    <span class="tsec">NACA 2412 · WING SECTION</span>
+    <span class="seg" role="group" aria-label="View"><button type="button" data-view="smoke" aria-pressed="true">Smoke</button><button type="button" data-view="speed" aria-pressed="false">Speed</button><button type="button" data-view="vort" aria-pressed="false">Vorticity</button><button type="button" data-view="press" aria-pressed="false">Pressure</button></span>
+    <span class="seg"><button type="button" class="b" data-k="play" aria-label="Pause">❚❚</button><button type="button" class="b" data-k="reset" aria-label="Reset flow">↺</button></span>
+  </div>
+  <div class="stage tstage"><canvas class="field"></canvas><canvas class="smoke" aria-label="Live airflow around a NACA 2412 wing section. Drag to stir the air."></canvas><span class="hint">DRAG TO STIR THE AIR</span></div>
+  <div class="tctl">
+    <label class="aoa-row">Angle of attack <output>4°</output><input type="range" min="-8" max="16" value="4" data-k="aoa"></label>
+    <label>Airspeed <output>100%</output><input type="range" min="40" max="130" value="100" data-k="speed"></label>
+    <label>Viscosity <output>0.016</output><input type="range" min="10" max="50" value="16" data-k="visc"></label>
+  </div>
+  <div class="tread">
+    <div><small>LIFT COEFF. C<sub>L</sub></small><strong data-t="cl">–</strong></div>
+    <div><small>DRAG COEFF. C<sub>D</sub></small><strong data-t="cd">–</strong></div>
+    <div><small>LIFT / DRAG</small><strong data-t="ld">–</strong></div>
+    <div><small>ANGLE OF ATTACK</small><strong data-t="aoa">6°</strong></div>
+    <div><small>REYNOLDS NO.</small><strong data-t="re">–</strong></div>
+    <div class="hwrap"><small><span class="sig">━ C<sub>L</sub></span> &#160; <span style="color:var(--mute)">━ C<sub>D</sub></span> &#160; HISTORY</small><canvas class="hist"></canvas></div>
+  </div>
+  <p class="note" style="padding:0 16px 14px">2D lattice-Boltzmann simulation at low Reynolds number, running live in your browser. Illustrative only, not test data.</p>
+</div>
+</div></section>
+<section class="bone pad"><div class="wrap">
+  <span class="k">SIMULATE</span><h2 class="disp rv" style="margin:16px 0 32px">Proven in software first.</h2>
+  <div class="mosaic"><figure class="w rv"><img src="assets/img/windtunnel.webp" alt="Digital wind tunnel footage" loading="lazy"><figcaption>DIGITAL WIND TUNNEL FOOTAGE</figcaption></figure><figure class="w rv"><img src="assets/img/mesh.webp" alt="Comp mesh analysis" loading="lazy"><figcaption>COMP MESH ANALYSIS</figcaption></figure><figure class="w rv"><img src="assets/img/velarion_cad.webp" alt="MX Velarion CAD" loading="lazy"><figcaption>MX VELARION CAD</figcaption></figure><figure class="w rv"><img src="assets/img/raider_cad.webp" alt="MX Raider CAD" loading="lazy"><figcaption>MX RAIDER CAD</figcaption></figure></div>
+</div></section>
+<section class="pad"><div class="wrap">
+  <span class="k">BUILD + FLY</span><h2 class="disp rv" style="margin:16px 0 32px">Then printed and flown.</h2>
+  <div class="mosaic"><figure class="t rv"><img src="assets/img/expo_stand_tall.webp" alt="MX Raider prototype" loading="lazy"><figcaption>MX RAIDER PROTOTYPE</figcaption></figure><figure class=" rv"><img src="assets/img/field_assembly.webp" alt="Field assembly" loading="lazy"><figcaption>FIELD ASSEMBLY</figcaption></figure><figure class="w rv"><img src="assets/img/expo_brief.webp" alt="MX Raider prototype" loading="lazy"><figcaption>MX RAIDER PROTOTYPE</figcaption></figure><figure class=" rv"><img src="assets/img/expo_crowd.webp" alt="MX Raider prototype" loading="lazy"><figcaption>MX RAIDER PROTOTYPE</figcaption></figure><figure class="w rv"><img src="assets/img/field.webp" alt="Glide validation" loading="lazy"><figcaption>GLIDE VALIDATION</figcaption></figure></div>
+</div></section>
+<section class="pad bone"><div class="wrap log">
+  <div><span class="k">FLIGHT LOG</span><h2 class="disp rv" style="margin-top:16px">Milestones.</h2></div>
+  <ol><li><span>2024</span>Winner, Maharashtra State Innovation Challenge</li><li><span>2025</span>Most Inspiring Innovator Award, MakerMela</li><li><span>■</span>MX Raider designed and validated in simulation</li><li><span>■</span>MX Velarion controls and glide validation</li><li><span>■</span>In-house manufacturing capability online</li><li><span>■</span>MX Raevion VT initial architecture</li></ol>
+</div></section>
+</main>
+<section class="cta" id="contact">
+  <div class="cstrip"><div class="wrap"><h2 class="disp">No signal? No problem.</h2><span>CONTACT // ENGINEERING TEAM</span></div></div>
+  <div class="wrap" style="padding-top:clamp(48px,6vw,80px)">
+    <p class="lede rv" style="margin-top:0">Defence programs, integrators and investors: talk directly to the engineers who designed every board.</p>
+    <div class="cinfo rv">
+      <a href="tel:+918655587403"><small>PHONE</small>+91 86555 87403</a>
+      <a href="mailto:sales@maxbalk.com"><small>EMAIL</small>sales@maxbalk.com</a>
+      <div><small>ADDRESS</small>Unit no. 71 B wing, 5th floor, Gami Industrial Park, Pawane MIDC, Navi Mumbai 400 710.</div>
+    </div>
+    <form class="cform" novalidate>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Organisation<input name="org" autocomplete="organization"></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">What are you working on?<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Email Maxbalk →</button>
+      <output aria-live="polite"></output>
+    </form>
+    <div class="foot">
+      <span>© 2026 MAXBALK AEROSPACE · DESIGNED AND BUILT IN INDIA</span>
+      <nav><a href="index.html">HOME</a><a href="systems.html">SYSTEMS</a><a href="navigation.html">NAVIGATION</a><a href="carriers.html">CARRIERS</a><a href="lab.html">LAB</a></nav>
+      <span>ENGINEERING AUTONOMOUS AIRPOWER</span>
+    </div>
+  </div>
+</section>
+<script src="js/site.js"></script>
+<script src="js/tunnel.js"></script>
+</body>
+</html>

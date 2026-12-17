@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS-denied navigation · Maxbalk Aerospace</title>
+<meta name="claude:search" content="Website for Maxbalk Aerospace, an Indian autonomous drone company. Dark engineering-instrument look with bone sections and signal-orange accents, showing in-house flight electronics, GPS-denied navigation, the MX aircraft and the lab. Visitors can flip a site-wide GNSS switch and watch a simulated mission replay.">
+<meta name="description" content="How Maxbalk aircraft keep flying when satellite navigation is jammed, spoofed or gone.">
+<meta property="og:title" content="GPS-denied navigation · Maxbalk Aerospace">
+<meta property="og:description" content="How Maxbalk aircraft keep flying when satellite navigation is jammed, spoofed or gone.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem('mx-gnss')==='denied')document.documentElement.dataset.gnss='denied'}catch(e){}</script>
+</head>
+<body>
+<a href="#main" class="mono" style="position:absolute;left:-999px">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="22" height="26"><span>Maxbalk</span></a>
+    <nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="systems.html">Systems</a><a href="navigation.html" aria-current="page">Navigation</a><a href="carriers.html">Carriers</a><a href="lab.html">Lab</a></nav>
+    <a class="btn hot cta" href="#contact">Partner with us</a>
+    <button class="btn burger" aria-expanded="false" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+<div class="noise" aria-hidden="true"></div>
+<div class="banner" role="status">GNSS DENIED · MX FUSED NAVIGATION ACTIVE</div>
+<main id="main">
+
+<section class="phero denied">
+  <div class="wrap grid2">
+    <div><span class="crumb"><a href="index.html">HOME</a> / NAVIGATION</span>
+      <h1 class="disp">Satellites<br>are <span class="sig">optional.</span></h1>
+      <p class="lede">GNSS is the first thing an adversary takes away. Our aircraft are designed on the assumption that it will be gone, and navigate from what they carry.</p>
+      <a class="btn fill" href="#planner" style="margin-top:28px">Fly through jamming ↓</a></div>
+    <nav class="pjump rv" aria-label="On this page">
+      <a href="#fusion"><span>01</span>Fusion lab · 3D<i>Watch a jammer lose against MX-SHIELD and the INS</i></a>
+      <a href="#planner"><span>02</span>Mission planner · 3D<i>Fly the Raider through unknown jamming</i></a>
+    </nav>
+  </div>
+</section>
+<section class="pad gridbg">
+  <div class="wrap">
+    <span class="k">THE PROBLEM</span>
+    <h2 class="disp rv" style="margin:16px 0 0">Three ways GPS fails.</h2>
+    <div class="steps4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="rv"><span class="k">JAMMING</span><p>The signal is drowned out. Most aircraft drift, hover or fall back to manual control.</p></div>
+      <div class="rv"><span class="k">SPOOFING</span><p>A fake signal pulls the aircraft off course while it thinks everything is fine.</p></div>
+      <div class="rv"><span class="k">TERRAIN + URBAN</span><p>Valleys, buildings and dense cover block or bounce the signal.</p></div>
+      <div class="rv"><span class="k">OUR ANSWER</span><p>Don't depend on it. Navigation runs on onboard sensing and our own fusion.</p></div>
+    </div>
+  </div>
+</section>
+<section class="pad gridbg" id="fusion"><div class="wrap">
+  <span class="k">FUSION LAB · LIVE 3D</span>
+  <h2 class="disp rv" style="margin:16px 0 18px">Watch a jammer lose.</h2>
+  <p class="lede rv" style="margin-bottom:36px">A ground jammer floods the GNSS band. A plain antenna hears it as loudly as it hears the satellites, and they drop out one by one. Our MX-SHIELD anti-jam antenna rejects the jammer and keeps the satellites in view. Push the jammer hard enough and even MX-SHIELD is overwhelmed: then the INS carries the solution, with visual odometry, barometer and magnetometer holding the drift down. Toggle each piece and see what it is worth.</p>
+  <div class="fusion" data-fusion data-state="fix">
+    <div class="fview"><div class="f3d" aria-label="3D view of a jammer, GNSS satellites and an aircraft with its MX-SHIELD antenna pattern"></div>
+      <span class="phint">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+      <div class="flegend"><span><i style="background:#7FD3A8"></i>Satellite tracked</span><span><i style="background:#FF5B1F"></i>Lost / jammer</span><span><i style="border:1px solid #7FD3A8"></i>MX-SHIELD reception pattern</span><span><i style="background:#F3C04A"></i>INS coasting</span></div></div>
+    <div class="fside">
+      <div class="fgrp"><span class="k">ANTENNA + SENSORS</span>
+        <div class="sw"><button type="button" data-sw="shield" aria-pressed="true">MX-SHIELD anti-jam</button><button type="button" data-sw="ins" aria-pressed="true">INS (IMU)</button><button type="button" data-sw="vo" aria-pressed="true">Visual odometry</button><button type="button" data-sw="baro" aria-pressed="true">Barometer</button><button type="button" data-sw="mag" aria-pressed="true">Magnetometer</button></div></div>
+      <div class="fgrp"><span class="k">JAMMER</span>
+        <div class="sw"><button type="button" data-sw="jammer" aria-pressed="true">Jammer on</button></div>
+        <label>Power <output></output><input type="range" min="-10" max="40" value="10" data-r="power"></label>
+        <label>Distance <output></output><input type="range" min="1.5" max="8" step=".1" value="3.5" data-r="jdist"></label></div>
+      <div class="fread">
+        <div><span>J/S, plain antenna</span><b data-o="js">—</b></div>
+        <div><span>J/S with MX-SHIELD</span><b data-o="jse">—</b></div>
+        <div><span>Satellites tracked</span><b data-o="sats">—</b></div>
+        <div><span>Position error</span><b data-o="err">—</b></div>
+        <div class="wide"><span>Navigation source</span><b data-o="sol">—</b></div>
+      </div>
+      <div class="fgrp"><span class="k">SIGNAL STRENGTH C/N0 PER SATELLITE</span><div class="fsats"></div></div>
+      <div class="fgrp"><span class="k">POSITION ERROR · LAST 40 S</span><canvas class="fhist"></canvas></div>
+      <div class="seg" role="group" aria-label="Time speed"><button type="button" data-warp="1" aria-pressed="true">1×</button><button type="button" data-warp="4" aria-pressed="false">4×</button><button type="button" data-warp="10" aria-pressed="false">10×</button></div>
+    </div>
+  </div>
+  <p class="tnote">Simplified physics: free-space path loss at GPS L1, jammer-to-signal ratio at the antenna, effective C/N0 per satellite and a 28 dB-Hz tracking threshold. Illustrative, not performance data.</p>
+</div></section>
+
+<section class="pad" id="planner"><div class="wrap">
+  <span class="k">MISSION PLANNER · LIVE 3D</span>
+  <h2 class="disp rv" style="margin:16px 0 18px">Plan it. Fly it.</h2>
+  <p class="lede rv" style="margin-bottom:36px">Pick a launch point and a destination, hide jammers anywhere on the map, and fly the MX Raider there. The aircraft isn't told where the jammers are. It senses the interference in flight, keeps navigating through interference in a jammer's outer ring thanks to MX-SHIELD, flies on its INS alone when the core knocks GNSS out, and corrects the drift the moment satellites return. No detours, no wasted battery.</p>
+  <div class="planner" data-planner>
+    <div class="ptools">
+      <span class="seg" role="group" aria-label="Map tool"><button type="button" data-pm="launch" aria-pressed="true">Set launch</button><button type="button" data-pm="dest" aria-pressed="false">Set destination</button><button type="button" data-pm="zone" aria-pressed="false">Place jammer</button><button type="button" data-pm="clear">Clear jammers</button></span>
+    </div>
+    <div class="pview"><div class="p3d" aria-label="3D terrain map with launch point, destination, jamming zones and the planned route"></div>
+      <span class="phint">CLICK THE MAP TO SET THE LAUNCH POINT</span>
+      <div class="phud"><div><span>Time</span><b data-o="fT">T+0:00</b></div><div><span>Speed</span><b data-o="fspd">—</b></div><div><span>Height</span><b data-o="fagl">—</b></div><div><span>Battery</span><b data-o="fbatt">—</b></div><div><span>Nav</span><b data-o="fnav">—</b></div><div><span>Error</span><b data-o="ferr">—</b></div></div>
+      <div class="pbtns"><button type="button" class="b" data-act="cam">Follow</button><button type="button" class="btn fill" data-act="fly">Fly mission ▶</button><button type="button" class="b" data-act="stop">Stop</button></div>
+    </div>
+    <div class="pside">
+      <label>Cruise speed <output></output><input type="range" min="70" max="160" step="5" value="110" data-r="speed"></label>
+      <label>Height above terrain <output></output><input type="range" min="80" max="800" step="10" value="250" data-r="agl"></label>
+      <label>New jammer reach <output></output><input type="range" min="1.5" max="8" step=".5" value="4" data-r="zr"></label>
+      <div class="fread">
+        <div><span>Route distance</span><b data-o="pdist">—</b></div>
+        <div><span>Flight time</span><b data-o="ptime">—</b></div>
+        <div><span>Battery used</span><b data-o="pbatt">—</b></div>
+        <div><span>Battery on arrival</span><b data-o="pleft">—</b></div>
+        <div><span>Max range, this speed</span><b data-o="prange">—</b></div>
+      </div>
+      <p class="pverdict"></p>
+      <span class="k">MISSION LOG</span><ol class="plog"></ol>
+      <span class="k">ALTITUDE PROFILE</span><canvas class="pprof"></canvas>
+    </div>
+  </div>
+  <p class="tnote">40 × 40 km synthetic terrain. Drift while coasting is drawn 25× larger so it can be seen at map scale. Energy model: 100 km range at the best cruise speed with a 10% reserve; faster or slower costs more per km, climbing costs extra. Illustrative, not performance data.</p>
+</div></section>
+
+<section class="bone pad">
+  <div class="wrap">
+    <span class="k">WHY IT HAS TO BE IN-HOUSE</span>
+    <h2 class="disp rv" style="margin:16px 0 24px">You can't harden what you didn't build.</h2>
+    <p class="lede rv">Off-the-shelf autopilots are built for open skies. Because we own the boards, the firmware and the algorithms, we can decide exactly how the aircraft behaves when signals disappear, and change it the next day.</p>
+    <a class="btn" href="systems.html" style="margin-top:28px">See the stack →</a>
+  </div>
+</section>
+</main>
+<section class="cta" id="contact">
+  <div class="cstrip"><div class="wrap"><h2 class="disp">No signal? No problem.</h2><span>CONTACT // ENGINEERING TEAM</span></div></div>
+  <div class="wrap" style="padding-top:clamp(48px,6vw,80px)">
+    <p class="lede rv" style="margin-top:0">Defence programs, integrators and investors: talk directly to the engineers who designed every board.</p>
+    <div class="cinfo rv">
+      <a href="tel:+918655587403"><small>PHONE</small>+91 86555 87403</a>
+      <a href="mailto:sales@maxbalk.com"><small>EMAIL</small>sales@maxbalk.com</a>
+      <div><small>ADDRESS</small>Unit no. 71 B wing, 5th floor, Gami Industrial Park, Pawane MIDC, Navi Mumbai 400 710.</div>
+    </div>
+    <form class="cform" novalidate>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Organisation<input name="org" autocomplete="organization"></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">What are you working on?<textarea name="msg" required></textarea></label>
+      <button class="btn" type="submit">Email Maxbalk →</button>
+      <output aria-live="polite"></output>
+    </form>
+    <div class="foot">
+      <span>© 2026 MAXBALK AEROSPACE · DESIGNED AND BUILT IN INDIA</span>
+      <nav><a href="index.html">HOME</a><a href="systems.html">SYSTEMS</a><a href="navigation.html">NAVIGATION</a><a href="carriers.html">CARRIERS</a><a href="lab.html">LAB</a></nav>
+      <span>ENGINEERING AUTONOMOUS AIRPOWER</span>
+    </div>
+  </div>
+</section>
+<script src="js/site.js"></script>
+<script src="js/tunnel.js"></script>
+<script type="module" src="js/fusion.js"></script>
+<script type="module" src="js/planner.js"></script>
+</body>
+</html>
