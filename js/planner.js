@@ -222,7 +222,24 @@ function init(root) {
   rng('agl', v => { S.agl = v; reset(); }, v => v + ' m');
   rng('zr', () => {}, v => v + ' km');
   let follow = false;
-  $('[data-act=cam]').addEventListener('click', e => { follow = !follow; e.currentTarget.textContent = follow ? 'Overview' : 'Follow'; });
+  // in follow mode the camera flies past labels at close range: cap their on-screen size
+  const LREF = 340, lblTmp = new THREE.Vector3();
+  let lblList = [], lblTick = 0;
+  function scaleLabels() {
+    if (lblTick++ % 30 === 0) {
+      lblList = []; scene.traverse(o => { if (o.isSprite && o.userData.aspect) { o.userData.baseH ??= o.scale.y; lblList.push(o); } });
+    }
+    for (const l of lblList) {
+      let f = 1, op = 1;
+      if (follow) {
+        const d = cam.position.distanceTo(l.getWorldPosition(lblTmp));
+        f = Math.min(1, d / LREF); op = Math.min(1, Math.max(0, (d - 25) / 40));
+      }
+      const h = l.userData.baseH * f; l.scale.set(h * l.userData.aspect, h, 1);
+      l.material.opacity = op;
+    }
+  }
+  $('[data-act=cam]').addEventListener('click', e => { follow = !follow; e.currentTarget.textContent = follow ? 'Overview' : 'Follow'; scaleLabels(); });
   const flyBtn = $('[data-act=fly]');
   flyBtn.addEventListener('click', () => { if (!S.stats.ok) return; reset(true); start(); });
   $('[data-act=stop]').addEventListener('click', () => { S.flying = false; root.classList.remove('flying'); flyBtn.textContent = 'Restart simulation ↺'; });
@@ -380,6 +397,7 @@ function init(root) {
 
     if (follow) { camGoal.copy(pos).addScaledVector(head, -60).addScaledVector(UP, 24); cam.position.lerp(camGoal, Math.min(1, dt * 4)); lookGoal.copy(pos).addScaledVector(head, 20); cam.lookAt(lookGoal); }
     else { target.lerp(pos, Math.min(1, dt * 2)); ctl.apply(); }
+    scaleLabels();
 
     if (u >= 1) {
       S.flying = false; S.done = true; root.classList.remove('flying');
