@@ -79,7 +79,7 @@ function init(root) {
 
   // ---------- state ----------
   const S = {
-    shield: true, ins: true, baro: true, mag: true, vo: true, jammer: true,
+    shield: true, ins: true, baro: false, mag: false, vo: false, jammer: true,
     power: 10,           // jammer EIRP, dBW
     jdist: 3.5,          // km, from orbit centre
     t: 0, err: 2, drift: new THREE.Vector2(), noFixT: 0, hist: [], warp: 1, solution: 'GNSS'

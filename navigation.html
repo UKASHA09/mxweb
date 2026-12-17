@@ -57,14 +57,14 @@
 <section class="pad gridbg" id="fusion"><div class="wrap">
   <span class="k">FUSION LAB · LIVE 3D</span>
   <h2 class="disp rv" style="margin:16px 0 18px">Watch a jammer lose.</h2>
-  <p class="lede rv" style="margin-bottom:36px">A ground jammer floods the GNSS band. A plain antenna hears it as loudly as it hears the satellites, and they drop out one by one. Our MX-SHIELD anti-jam antenna rejects the jammer and keeps the satellites in view. Push the jammer hard enough and even MX-SHIELD is overwhelmed: then the INS carries the solution, with visual odometry, barometer and magnetometer holding the drift down. Toggle each piece and see what it is worth.</p>
+  <p class="lede rv" style="margin-bottom:36px">A ground jammer floods the GNSS band. A plain antenna hears it as loudly as it hears the satellites, and they drop out one by one. Our MX-SHIELD anti-jam antenna rejects the jammer and keeps the satellites in view. Push the jammer hard enough and even MX-SHIELD is overwhelmed: then our INS carries the solution on its own. Toggle each piece and see what it is worth.</p>
   <div class="fusion" data-fusion data-state="fix">
     <div class="fview"><div class="f3d" aria-label="3D view of a jammer, GNSS satellites and an aircraft with its MX-SHIELD antenna pattern"></div>
       <span class="phint">DRAG TO ORBIT · SCROLL TO ZOOM</span>
       <div class="flegend"><span><i style="background:#7FD3A8"></i>Satellite tracked</span><span><i style="background:#FF5B1F"></i>Lost / jammer</span><span><i style="border:1px solid #7FD3A8"></i>MX-SHIELD reception pattern</span><span><i style="background:#F3C04A"></i>INS coasting</span></div></div>
     <div class="fside">
       <div class="fgrp"><span class="k">ANTENNA + SENSORS</span>
-        <div class="sw"><button type="button" data-sw="shield" aria-pressed="true">MX-SHIELD anti-jam</button><button type="button" data-sw="ins" aria-pressed="true">INS (IMU)</button><button type="button" data-sw="vo" aria-pressed="true">Visual odometry</button><button type="button" data-sw="baro" aria-pressed="true">Barometer</button><button type="button" data-sw="mag" aria-pressed="true">Magnetometer</button></div></div>
+        <div class="sw"><button type="button" data-sw="shield" aria-pressed="true">MX-SHIELD anti-jam</button><button type="button" data-sw="ins" aria-pressed="true">INS</button></div></div>
       <div class="fgrp"><span class="k">JAMMER</span>
         <div class="sw"><button type="button" data-sw="jammer" aria-pressed="true">Jammer on</button></div>
         <label>Power <output></output><input type="range" min="-10" max="40" value="10" data-r="power"></label>
